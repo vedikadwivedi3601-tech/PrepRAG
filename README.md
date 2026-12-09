@@ -2,21 +2,21 @@
 
 An AI-powered Machine Learning & Deep Learning Interview Assistant built using Retrieval-Augmented Generation (RAG).
 
-The application retrieves relevant information from a custom ML/DL knowledge base using ChromaDB and generates contextual answers using a local Qwen 2.5 1.5B Instruct model.
+The application retrieves relevant information from a custom ML/DL knowledge base using ChromaDB and generates contextual answers using a Groq api key.
 
 ✨ Features
 
 - 🔍 Retrieval-Augmented Generation (RAG)
 - 📚 ML & DL knowledge base
 - 🗃️ ChromaDB vector database
-- 🧠 Qwen 2.5 1.5B Instruct
+- 🧠 Groq API key
 - 🔢 Sentence Transformers embeddings
 - 💬 Interactive Streamlit UI
 - 🔒 No paid API required
 
 🛠️ Tech Stack
 
-Python | Streamlit | ChromaDB | Sentence Transformers | Hugging Face Transformers | PyTorch | Qwen
+Python | Streamlit | ChromaDB | Sentence Transformers | Hugging Face Transformers | PyTorch | Groq API Key
 
 🔄 RAG Pipeline
 
@@ -28,7 +28,7 @@ ChromaDB Retrieval
      ↓
 Relevant Context
      ↓
-Qwen LLM
+    LLM 
      ↓
 Final Answer
 
