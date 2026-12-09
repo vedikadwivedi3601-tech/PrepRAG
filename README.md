@@ -21,23 +21,15 @@ Python | Streamlit | ChromaDB | Sentence Transformers | Hugging Face Transformer
 🔄 RAG Pipeline
 
 User Question
-
      ↓
-     
 Embedding
-
      ↓
 ChromaDB Retrieval
-
      ↓
 Relevant Context
-
      ↓
-     
 LLM using API Key
-
      ↓
-     
 Final Answer
 
 ▶️ Run Locally
