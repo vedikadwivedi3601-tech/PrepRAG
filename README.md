@@ -28,7 +28,7 @@ ChromaDB Retrieval
      ↓
 Relevant Context
      ↓
-    LLM 
+LLM using API Key
      ↓
 Final Answer
 
