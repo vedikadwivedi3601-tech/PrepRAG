@@ -1,4 +1,4 @@
-R# RAG AI Interviewer (PrepRAG)
+## RAG AI Interviewer (PrepRAG)
 
 Ask machine learning and deep learning interview questions and get answers generated from source PDFs, using Retrieval-Augmented Generation (RAG).
 
