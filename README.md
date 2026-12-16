@@ -1,49 +1,60 @@
-🤖 RAG AI Interviewer
+🤖 # RAG AI Interviewer (PrepRAG)
 
-An AI-powered Machine Learning & Deep Learning Interview Assistant built using Retrieval-Augmented Generation (RAG).
+Ask machine learning and deep learning interview questions and get answers generated from source PDFs, using Retrieval-Augmented Generation (RAG).
 
-The application retrieves relevant information from a custom ML/DL knowledge base using ChromaDB and generates contextual answers using a Groq api key.
+**Live demo:** https://preprag-d6emgzjxecb87edoaf5dif.streamlit.app
 
-✨ Features
+## Features
+- Answers are restricted to the retrieved PDF content
+- Out-of-scope questions are rejected without calling the LLM
+- Answers stream as they are generated
+- Shows the source file, page and text snippet used
+- Debug panel with timings and retrieval distances
 
-- 🔍 Retrieval-Augmented Generation (RAG)
-- 📚 ML & DL knowledge base
-- 🗃️ ChromaDB vector database
-- 🧠 Groq API key
-- 🔢 Sentence Transformers embeddings
-- 💬 Interactive Streamlit UI
-- 🔒 No paid API required
+## Tech Stack
+Python, Streamlit, ChromaDB, Sentence Transformers, Groq API
 
-🛠️ Tech Stack
+## How It Works
+1. The PDFs are split into chunks (size 800, overlap 120) and stored in ChromaDB.
+2. The question is embedded with `all-MiniLM-L6-v2`.
+3. ChromaDB returns the 5 closest chunks.
+4. If the best distance is above 1.1, the app reports that the information was not found.
+5. Otherwise, the chunks and question are sent to `openai/gpt-oss-120b` on Groq (temperature 0, up to 1500 tokens).
 
-Python | Streamlit | ChromaDB | Sentence Transformers | Hugging Face Transformers | PyTorch | Groq API Key
-
-🔄 RAG Pipeline
-
-User Question
-     ↓
-Embedding
-     ↓
-ChromaDB Retrieval
-     ↓
-Relevant Context
-     ↓
-LLM using API Key
-     ↓
-Final Answer
-
-▶️ Run Locally
-
+## Run Locally
+```bash
+git clone https://github.com/vedikadwivedi3601-tech/PrepRAG.git
+cd PrepRAG
 pip install -r requirements.txt
+```
+
+Create `.streamlit/secrets.toml` and keep it out of Git:
+```toml
+GROQ_API_KEY = "your_api_key"
+```
+
+Start the app:
+```bash
 streamlit run app.py
+```
 
-🎯 Purpose
+The app expects a `chroma_db/` folder containing a collection named `ml_knowledge`.
 
-Built as an AI/ML project to explore RAG, vector databases, embeddings, semantic search, and local LLMs for technical interview preparation.
+## Settings
+These are set at the top of `app.py`.
 
-👩‍💻 Author
+| Setting | Value | Purpose |
+|---|---|---|
+| `TOP_K` | 5 | Chunks retrieved per question |
+| `MAX_DISTANCE` | 1.1 | Out-of-scope threshold |
+| `SNIPPET_CHARS` | 600 | Source preview length |
+| `MAX_NEW_TOKENS` | 1500 | Maximum answer length |
+| `MODEL` | `openai/gpt-oss-120b` | LLM used on Groq |
 
-Vedika Dwivedi
-B.Tech – Electronics & Communication Engineering
+## Future Improvements
+- Add follow-up questions with chat history
+- Evaluate retrieval quality on a set of test questions
+- Let users upload their own PDFs
 
-⭐ If you find this project useful, consider giving it a star!
+## Author
+**Vedika Dwivedi**: [GitHub](https://github.com/vedikadwivedi3601-tech) · [LinkedIn](https://linkedin.com/in/vedika-dwivedi-b84746279)
